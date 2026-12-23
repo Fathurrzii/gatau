@@ -1,0 +1,384 @@
+
+/* ============================
+   RESET DAN PENGATURAN DASAR
+============================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: linear-gradient(
+        135deg,
+        #e0f7ff,
+        #f8fdff,
+        #d6f0ff
+    );
+    background-size: 300% 300%;
+    animation: backgroundMove 12s ease infinite;
+    color: #243b53;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+@keyframes backgroundMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ============================
+   HEADER DAN NAVIGASI
+============================ */
+
+header {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(15px);
+    padding: 22px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid #c7e9fa;
+    box-shadow: 0 5px 20px rgba(91, 164, 204, 0.12);
+}
+
+header h2 {
+    font-size: 24px;
+    letter-spacing: 2px;
+    color: #1685bd;
+}
+
+nav a {
+    color: #34566e;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: bold;
+    position: relative;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #159bd7;
+}
+
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 3px;
+    background: #38bdf8;
+    left: 0;
+    bottom: -8px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* ============================
+   HALAMAN BERANDA
+============================ */
+
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 90px 8%;
+    min-height: 520px;
+    gap: 40px;
+}
+
+.content {
+    max-width: 550px;
+    animation: slideLeft 1s ease;
+}
+
+.content h1 {
+    font-size: 45px;
+    margin-bottom: 20px;
+    color: #23445f;
+}
+
+.content h1 span,
+.deskripsi h1 span {
+    color: #269ed1;
+}
+
+.content h3 {
+    color: #429ac1;
+    margin-bottom: 18px;
+    font-size: 19px;
+}
+
+.content p,
+.deskripsi p {
+    color: #526b80;
+    line-height: 1.9;
+    margin-bottom: 25px;
+    font-size: 16px;
+}
+
+/* ============================
+   FOTO PROFIL
+============================ */
+
+.foto {
+    animation: slideRight 1s ease;
+}
+
+.foto img {
+    width: 290px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 5px solid white;
+    box-shadow:
+        0 8px 25px rgba(56, 189, 248, 0.2),
+        0 0 30px rgba(125, 211, 252, 0.35);
+    transition: 0.5s;
+    animation: floating 4s ease-in-out infinite;
+}
+
+.foto img:hover {
+    transform: scale(1.05);
+    border-color: #7dd3fc;
+    box-shadow: 0 12px 35px rgba(14, 165, 233, 0.35);
+}
+
+@keyframes floating {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* ============================
+   TOMBOL
+============================ */
+
+button,
+.tombol {
+    background: linear-gradient(
+        45deg,
+        #38bdf8,
+        #0ea5e9,
+        #7dd3fc
+    );
+    background-size: 200%;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.4s;
+    box-shadow: 0 5px 18px rgba(14, 165, 233, 0.25);
+}
+
+button:hover,
+.tombol:hover {
+    background-position: right;
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.35);
+}
+
+/* ============================
+   BIODATA SINGKAT
+============================ */
+
+.biodata {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(15px);
+    padding: 50px 10%;
+    text-align: center;
+    border-top: 1px solid #d7effa;
+    border-bottom: 1px solid #d7effa;
+}
+
+.biodata h2 {
+    color: #1685bd;
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.data {
+    display: inline-block;
+    text-align: left;
+    line-height: 2.8;
+    background: white;
+    padding: 25px 40px;
+    border-radius: 20px;
+    border: 1px solid #d8effa;
+    box-shadow: 0 8px 25px rgba(56, 189, 248, 0.12);
+    transition: 0.4s;
+}
+
+.data:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
+}
+
+.data b {
+    color: #1685bd;
+}
+
+/* ============================
+   HALAMAN TENTANG SAYA
+============================ */
+
+.tentang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 65px;
+    padding: 80px 8%;
+    min-height: 600px;
+}
+
+.deskripsi {
+    max-width: 570px;
+    animation: slideRight 1s ease;
+}
+
+.deskripsi h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+    color: #23445f;
+}
+
+.deskripsi h3 {
+    color: #1685bd;
+    margin: 25px 0 12px;
+    font-size: 22px;
+}
+
+.deskripsi ul {
+    margin-left: 25px;
+    line-height: 2.2;
+    color: #526b80;
+}
+
+.deskripsi li {
+    transition: 0.3s;
+}
+
+.deskripsi li:hover {
+    color: #0284c7;
+    transform: translateX(8px);
+}
+
+/* ============================
+   FOOTER
+============================ */
+
+footer {
+    background: #e1f3fc;
+    text-align: center;
+    padding: 25px;
+    color: #52758c;
+    border-top: 1px solid #c7e9fa;
+    margin-top: 30px;
+}
+
+footer p {
+    font-size: 14px;
+}
+
+/* ============================
+   ANIMASI MASUK
+============================ */
+
+@keyframes slideLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes slideRight {
+    from {
+        opacity: 0;
+        transform: translateX(60px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ============================
+   RESPONSIVE HP DAN TABLET
+============================ */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 20px;
+        padding: 20px;
+    }
+
+    nav a {
+        margin: 0 10px;
+        font-size: 14px;
+    }
+
+    .hero,
+    .tentang {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .content h1,
+    .deskripsi h1 {
+        font-size: 32px;
+    }
+
+    .foto img {
+        width: 230px;
+        height: 280px;
+    }
+
+    .data {
+        padding: 20px;
+        font-size: 13px;
+    }
+
+    .deskripsi ul {
+        text-align: left;
+        display: inline-block;
+    }
+}
+
+/* ============================
+   AKSESIBILITAS ANIMASI
+============================ */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
